@@ -72,7 +72,10 @@ function features(g: Game): number[] {
   const last7 = mean(dw.slice(-7));
   const med7 = median(dw.slice(-7));
   const first7 = mean(dw.slice(0, 7));
-  const prev3 = mean(n >= 6 ? dw.slice(-6, -3) : dw.slice(0, 3));
+  // Acceleration ("acc", feature 16): the last 3 days against the 3 days
+  // before them; on a snapshot shorter than 6 days, against its first 3.
+  const prevWindow = n >= 6 ? dw.slice(-6, -3) : dw.slice(0, 3);
+  const prev3 = mean(prevWindow);
   const ys = dw.map((v) => log(Math.max(v, 1)));
   const sAll = slope(ys);
   const h = Math.floor(n / 2);
